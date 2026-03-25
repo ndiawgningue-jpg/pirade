@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Jeunesse U9 - Commande T-shirt</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5f5f5;
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            color: black;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 320px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        input,
+        select,
+        button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Jeunesse U9</h1>
+
+    <div class="container">
+        <h2>Commande de T-shirt</h2>
+
+        <input type="text" id="nom" placeholder="Votre nom">
+
+        <select id="couleur">
+            <option value="">Choisir une couleur</option>
+            <option value="Noir">Noir</option>
+            <option value="Blanc">Blanc</option>
+        </select>
+
+        <select id="taille">
+            <option value="">Choisir une taille</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+        </select>
+
+        <button onclick="valider()">Commander sur WhatsApp</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function valider() {
+            let nom = document.getElementById("nom").value;
+            let couleur = document.getElementById("couleur").value;
+            let taille = document.getElementById("taille").value;
+
+            if (nom === "" || couleur === "" || taille === "") {
+                document.getElementById("result").innerHTML = "❌ Remplissez tous les champs";
+                document.getElementById("result").style.color = "red";
+            } else {
+
+                let message = "Commande T-shirt Jeunesse U9%0A"
+                    + "Nom: " + nom + "%0A"
+                    + "Couleur: " + couleur + "%0A"
+                    + "Taille: " + taille;
+
+                // TON NUMÉRO WHATSAPP
+                let numero = "221763590799";
+
+                window.open("https://wa.me/" + numero + "?text=" + message, "_blank");
+
+                document.getElementById("result").innerHTML = "✅ Envoi vers WhatsApp...";
+                document.getElementById("result").style.color = "green";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
